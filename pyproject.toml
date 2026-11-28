@@ -48,7 +48,19 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
+extend-select = ["C90", "PLR0911", "PLR0912", "PLR0915", "RET", "ERA"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+addopts = "--strict-markers"
+markers = [
+    "unit: fast isolated tests",
+    "integration: tests that need real external services",
+    "e2e: end-to-end tests",
+    "live: tests against live systems",
+    "critical: guards plugin loading, tool exposure over stdio and HTTP, auth (fast lane)",
+]

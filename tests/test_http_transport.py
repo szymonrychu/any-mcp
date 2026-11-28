@@ -26,6 +26,8 @@ from any_mcp.plugin import Plugin
 from any_mcp.registry import ToolRegistry
 from any_mcp.types import HttpBinding, ToolCall, ToolSpec
 
+pytestmark = pytest.mark.critical
+
 ROOT = Path(__file__).resolve().parent.parent
 SECRET = "inbound-secret-token"
 COOKIE = "session=inbound-cookie-value"
