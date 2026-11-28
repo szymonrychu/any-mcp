@@ -49,7 +49,7 @@ def _variants(sub: Any, root: dict[str, Any], depth: int = 0) -> list[dict[str, 
     return out
 
 
-def _coerce_value(value: Any, sub: Any, root: dict[str, Any], depth: int = 0) -> Any:
+def _coerce_value(value: Any, sub: Any, root: dict[str, Any], depth: int = 0) -> Any:  # noqa: C901, PLR0911, PLR0912
     if depth > _MAX_VALUE_DEPTH:
         return value
     variants = _variants(sub, root)
