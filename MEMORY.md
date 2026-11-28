@@ -4,7 +4,7 @@ Lessons that outlive a session. Newest first.
 
 ## 2026-11-28 - S-99: markers, complexity baseline, B3 deletions
 
-Markers unit/integration/e2e/live/critical registered with --strict-markers; critical lane (`mise run test:critical`, CI job test-critical) covers plugin discovery, registry and the HTTP transport incl. auth. Ruff gains C90, PLR0911/0912/0915, RET, ERA (max-complexity 10); existing complexity hits carry a noqa baseline, remove it when the function is touched. Deleted as config/structure/docs tests: test_docs_reference, test_docs_links, test_package, test_release, the docs-text tests in test_docs_snippets and the defaults/validation-refusal tests in test_config; behaviour tests (env expansion, python_path, config_from_plugins, json load, harness snippet run) stay.
+Markers unit/integration/e2e/live/critical registered with --strict-markers; critical lane (`mise run test:critical`, CI job test-critical) covers plugin discovery, registry, the stdio CLI, the HTTP transport incl. auth, and the config secret-hiding test. Ruff gains C90, PLR0911/0912/0915, RET, ERA (max-complexity 10); existing complexity hits carry a noqa baseline, remove it when the function is touched. Deleted as config/structure/docs tests: test_docs_reference, test_docs_links, test_package, test_release, the docs-text tests in test_docs_snippets and the defaults/validation-refusal tests in test_config (the bearer-token redaction test is kept); behaviour tests (env expansion, python_path, config_from_plugins, json load, harness snippet run) stay.
 
 ## 2026-10-27 - any-mcp is generic, plugins come from sources
 

@@ -2,7 +2,7 @@
 
 The in-process tests fake pip and the distribution lookup (nothing is installed into the dev
 environment); the end-to-end test installs any-mcp and the fixture plugin into a fresh venv,
-offline: uv from its cache, pip with no index.
+uv from its cache or the index, pip with no index.
 """
 
 from __future__ import annotations

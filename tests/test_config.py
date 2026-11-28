@@ -79,3 +79,12 @@ def test_json_config_loads(tmp_path):
     assert load_config(j2, env={}) == base
     assert base.plugins[0].config == {"k": "d"}
     assert base.server.http.port == 9000
+
+
+@pytest.mark.critical
+def test_validation_errors_hide_secret(tmp_path):
+    text = "server:\n  http:\n    bearer_token: s3cr3t\n    port: nope\n"
+    with pytest.raises(ConfigError) as exc:
+        load_config(write(tmp_path, text), env={})
+    assert "server.http.port" in str(exc.value)
+    assert "s3cr3t" not in str(exc.value)
