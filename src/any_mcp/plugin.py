@@ -179,11 +179,11 @@ class Plugin(ABC):
 
     async def setup(self) -> None:
         """Open clients or caches. Runs once after ``ctx`` is set."""
-        return None
+        return
 
     async def teardown(self) -> None:
         """Release what ``setup`` opened."""
-        return None
+        return
 
     async def load_tools(self) -> Sequence[ToolSpec]:
         """The tools to offer; called at start and on every reload."""

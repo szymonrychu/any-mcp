@@ -15,6 +15,8 @@ from any_mcp.discovery import load_plugins, resolve_plugin_class
 from any_mcp.errors import ConfigError
 from any_mcp.plugin import Plugin, tool
 
+pytestmark = pytest.mark.critical
+
 
 class Cfg(BaseModel):
     base_url: str = "https://api.example.com"

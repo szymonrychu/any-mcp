@@ -179,7 +179,7 @@ class OpenAPIPlugin(Plugin):
             tag in cfg.tags for tag in tags
         )
 
-    async def load_tools(self) -> Sequence[ToolSpec]:
+    async def load_tools(self) -> Sequence[ToolSpec]:  # noqa: C901
         if not self.cfg.allow and not self.cfg.tags:
             raise ConfigError(_NO_FILTER)
         doc, source = await self._document()
@@ -213,7 +213,7 @@ class OpenAPIPlugin(Plugin):
             specs.append(self._tool(doc, method, path, operation, shared, base_url))
         return specs
 
-    def _tool(
+    def _tool(  # noqa: C901, PLR0912
         self,
         doc: dict[str, Any],
         method: str,

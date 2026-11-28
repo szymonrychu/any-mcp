@@ -15,6 +15,8 @@ from any_mcp.plugin import Plugin
 from any_mcp.registry import ExposedTool, ToolRegistry
 from any_mcp.types import ToolSpec
 
+pytestmark = pytest.mark.critical
+
 
 class Rec(Plugin):
     """A plugin whose tools come from a mutable list and whose hooks record into ``events``."""

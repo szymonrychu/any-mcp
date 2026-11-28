@@ -16,6 +16,7 @@ import any_mcp
 from any_mcp.cli import build_parser
 
 ROOT = Path(__file__).resolve().parent.parent
+pytestmark = pytest.mark.critical
 PLUGIN = "tests.fixtures.stdio_plugin:StdioPlugin"
 META = {
     "io.modelcontextprotocol/protocolVersion": "2026-07-28",

@@ -2,7 +2,7 @@
 
 The in-process tests fake pip and the distribution lookup (nothing is installed into the dev
 environment); the end-to-end test installs any-mcp and the fixture plugin into a fresh venv,
-offline: uv from its cache, pip with no index.
+uv from its cache or the index, pip with no index.
 """
 
 from __future__ import annotations
@@ -294,10 +294,10 @@ def test_end_to_end_local_and_git_sources(tmp_path):
     venv = tmp_path / "venv"
     _run([sys.executable, "-m", "venv", venv])
     python = venv / "bin" / "python"
-    # Offline from uv's cache: any-mcp from the working tree, and hatchling, the fixture's build
-    # backend with editables for its editable builds, which pip below uses without build
-    # isolation because it may not reach an index.
-    _run([UV, "pip", "install", "--offline", "--python", python, ROOT, "hatchling", "editables"])
+    # uv resolves from its cache when warm and from the index otherwise: any-mcp from the working
+    # tree, and hatchling, the fixture's build backend with editables for its editable builds,
+    # which pip below uses without build isolation because it may not reach an index.
+    _run([UV, "pip", "install", "--python", python, ROOT, "hatchling", "editables"])
     any_mcp = venv / "bin" / "any-mcp"
     env = {
         k: v
