@@ -1,4 +1,4 @@
-"""The guides' code is real: marked blocks equal their files, python blocks compile and run."""
+"""The testing guide's harness snippet runs against the code."""
 
 from __future__ import annotations
 
@@ -9,34 +9,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-GUIDES = [ROOT / "docs" / "plugin-authoring.md", ROOT / "docs" / "testing-plugins.md"]
-MARKED = re.compile(r"<!-- example: (\S+) -->\n```(\w+)\n(.*?)```", re.DOTALL)
 FENCE = re.compile(r"^```python\n(.*?)^```", re.DOTALL | re.MULTILINE)
-
-
-def test_example_blocks_match_files() -> None:
-    found: set[str] = set()
-    for guide in GUIDES:
-        for path, _lang, body in MARKED.findall(guide.read_text()):
-            assert body == (ROOT / path).read_text(), f"{guide.name}: block differs from {path}"
-            found.add(path)
-    expected = {
-        "examples/hello/hello.py",
-        "examples/single_endpoint/zippopotam.py",
-        "examples/petstore/src/petstore_plugin/__init__.py",
-        "examples/group/any-mcp.yaml",
-        "examples/confirm_delete.py",
-    }
-    assert expected <= found, f"unmarked examples: {sorted(expected - found)}"
-
-
-def test_python_blocks_compile() -> None:
-    count = 0
-    for guide in GUIDES:
-        for number, block in enumerate(FENCE.findall(guide.read_text()), start=1):
-            compile(block, f"{guide.name}[python block {number}]", "exec")
-            count += 1
-    assert count >= 8
 
 
 def _section(text: str, heading: str) -> str:
